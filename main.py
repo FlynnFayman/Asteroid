@@ -17,6 +17,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         #Timer for fps
+        Clock.tick(60)
         dt = Clock.tick(60)/1000
 
 
