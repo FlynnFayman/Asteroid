@@ -19,12 +19,13 @@ def main():
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
+        player.update(dt)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         #Timer for fps
-        Clock.tick(60)
         dt = Clock.tick(60)/1000
+
 
 
 if __name__ == "__main__":
