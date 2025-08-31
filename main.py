@@ -35,6 +35,9 @@ def main():
         for thing in drawable:
             thing.draw(screen)
         pygame.display.flip()
+        for astroid in astroids:
+            if(astroid.collision(player) == True):
+                return print("Game Over!")
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
