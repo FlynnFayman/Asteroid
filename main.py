@@ -21,10 +21,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     astroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     #Creating the contaniners for the game
     Player.containers = (updatable, drawable)
     Astroid.containers = (astroids,updatable, drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (updatable,drawable)
     #creating the player
     player = Player(x,y)
     astroidField = AsteroidField()
