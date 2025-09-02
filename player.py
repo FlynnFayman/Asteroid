@@ -23,7 +23,6 @@ class Player(CircleShape):
     #Update Charcters Status pased change in frames
     def update(self, dt):
         self.ShotTimer -= dt * 1/10
-        print(self.ShotTimer)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a]:
             self.rotate(dt)

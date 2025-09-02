@@ -25,8 +25,8 @@ def main():
     #Creating the contaniners for the game
     Player.containers = (updatable, drawable)
     Astroid.containers = (astroids,updatable, drawable)
-    AsteroidField.containers = (updatable)
-    Shot.containers = (updatable,drawable)
+    AsteroidField.containers = updatable
+    Shot.containers = (shots,updatable,drawable)
     #creating the player
     player = Player(x,y)
     astroidField = AsteroidField()
@@ -40,6 +40,10 @@ def main():
         for astroid in astroids:
             if(astroid.collision(player) == True):
                 return print("Game Over!")
+            for shot in shots:
+                if(astroid.collision(shot) == True):
+                    astroid.split()
+                    shot.kill()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
